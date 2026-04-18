@@ -1,0 +1,16 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\gson-2.13.1.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\javax.servlet-api-3.1.0.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\jetty-http-9.4.53.v20231009.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\jetty-io-9.4.53.v20231009.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\jetty-server-9.4.53.v20231009.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\jetty-servlet-9.4.53.v20231009.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\jetty-util-9.4.53.v20231009.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\mysql-connector-j-9.4.0.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\slf4j-api-2.0.17.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\slf4j-simple-2.0.17.jar",
+        "c:\\Users\\gugae\\Downloads\\depedencias\\depedencias\\spark-core-2.9.4.jar"
+    ]
+}

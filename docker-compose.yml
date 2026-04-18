@@ -1,0 +1,52 @@
+services:
+
+  # ── MySQL ─────────────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: biblioteca-db
+    environment:
+      MYSQL_ROOT_PASSWORD: "1234"
+      MYSQL_DATABASE: aulajdbc
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./Back-End/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p1234"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ── Backend Java ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./Back-End/crud-produto
+      dockerfile: Dockerfile
+    container_name: biblioteca-backend
+    ports:
+      - "4567:4567"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: aulajdbc
+      DB_USER: root
+      DB_PASS: "1234"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Frontend React (Nginx) ────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./Front-End/crud_produtos
+      dockerfile: Dockerfile
+    container_name: biblioteca-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:
